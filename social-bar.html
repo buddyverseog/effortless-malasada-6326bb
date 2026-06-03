@@ -1,0 +1,107 @@
+<div class="social-floating">
+
+    <!-- Share -->
+    <a href="#" onclick="sharePage(); return false;"
+       class="social-btn">
+        <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/share-fill.svg"
+             alt="Share">
+    </a>
+
+    <!-- Telegram -->
+    <a href="https://t.me/solutionbuddy10"
+       target="_blank"
+       class="social-btn">
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/telegram.svg"
+             alt="Telegram">
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/solutionbuddy.in?igsh=c2d4bzE4bWRjY2Zu"
+       target="_blank"
+       class="social-btn">
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/instagram.svg"
+             alt="Instagram">
+    </a>
+
+    <!-- Play Store -->
+    <a href="https://play.google.com/store/apps/details?id=com.solutionbuddy.app"
+       target="_blank"
+       class="social-btn">
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/googleplay.svg"
+             alt="Play Store">
+    </a>
+
+</div>
+
+<style>
+.social-floating{
+
+    position:absolute;
+
+    right:8px;      /* was 15px */
+
+    top:450px;      /* moves it slightly lower */
+
+    z-index:9999;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;        /* was 12px */
+}
+
+.social-btn{
+
+    width:50px;     /* was 80px */
+    height:50px;    /* was 80px */
+
+    border-radius:50%;
+
+    background:#ffffff;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    transition:.3s;
+}
+
+.social-btn img{
+
+    width:28px;     /* was 80px */
+    height:28px;    /* was 80px */
+
+    object-fit:contain;
+}
+
+</style>
+
+<script>
+function sharePage(){
+
+    if (navigator.share) {
+
+        navigator.share({
+            title: document.title,
+            text: "Check this page on Solution Buddy",
+            url: window.location.href
+        })
+        .catch(err => console.log(err));
+
+    } else {
+
+        window.prompt(
+            "Copy this link:",
+            window.location.href
+        );
+
+    }
+
+}
+
+
+
+</script> 
